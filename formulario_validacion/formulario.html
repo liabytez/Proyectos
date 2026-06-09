@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción JavaScript</title>
+    <style>
+        .style_error {
+            font-weight: bold;
+            color: red;
+            border-bottom: solid 2px red;
+        }
+
+        .style_success {
+            border: solid 1px rgb(3, 194, 3);
+            background-color: rgb(225, 254, 181);
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Formulario de registro</h1>
+    <form action="#" method="POST" id="registro_form">
+        <table>
+            <tr>
+                <td>Nombre (obligatorio)</td>
+                <td><input type="text" id="nombre_form" name="nombre_form"></td>
+                <td><div class="style_error" id="nombre_error"></div></td>
+            </tr>
+            <tr>
+                <td>Mail (obligatorio)</td>
+                <td><input type="text" id="mail_form" name="mail_form"></td>
+                <td><div class="style_error" id="mail_error"></div></td>
+            </tr>
+            <tr>
+                <td>Contraseña (más de 4 caracters)</td>
+                <td><input type="password" id="pw_form" name="pw_form"></td>
+                <td><div class="style_error" id="pw_error"></div></td>
+            </tr>
+            <tr>
+                <td>Dirección</td>
+                <td colspan="2"><input type="text" id="direccion_form" name="direccion_form"></td>
+            </tr>
+            <tr>
+                <td>Bio</td>
+                <td colspan="2"><textarea id="bio_form" name="bio_form"></textarea></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td colspan="2"><input type="button" id="btn_form" value="Registrarse" onclick="validarFormulario()"></td>
+            </tr>
+        </table>
+        <div class="style_success" id="form_success"></div>
+    </form>
+<script>
+        let formulario_validado = document.getElementById("form_success")
+        formulario_validado.style.display = "none"
+
+        function emailIsValid (email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        }
+
+        function validarFormulario() {
+            let nombre = document.getElementById("nombre_form")
+            let mail = document.getElementById("mail_form")
+            let pw = document.getElementById("pw_form")
+            let direccion = document.getElementById("direccion_form")
+            let bio = document.getElementById("bio_form")
+            let boton = document.getElementById("btn_form")
+
+            let nombre_error = document.getElementById("nombre_error")
+            nombre_error.innerHTML = ""
+            nombre_error.style.display = "none"
+            let mail_error = document.getElementById("mail_error")
+            mail_error.innerHTML = ""
+            mail_error.style.display = "none"
+            let pw_error = document.getElementById("pw_error")
+            pw_error.innerHTML = ""
+            pw_error.style.display = "none"
+
+            let error = 0
+
+            console.log("nombre", nombre.value)
+
+            if (nombre.value.length < 3) {
+                nombre_error.innerHTML = "Nombre incorrecto"
+                nombre_error.style.display = "block"
+                error++
+            }
+
+            console.log("mail", mail.value)
+
+            if (!emailIsValid(mail.value)) {
+                mail_error.innerHTML = "Mail incorrecto"
+                mail_error.style.display = "block"
+                error++
+            }
+
+            console.log("pw", pw.value)
+
+            if (pw.value.length <= 4) {
+                pw_error.innerHTML = "Contraseña débil"
+                pw_error.style.display = "block"
+                error++
+            }
+
+            console.log("direccion", direccion.value)
+            console.log("bio", bio.value)
+
+            if (error === 0) {
+                formulario_validado.innerHTML = "Formulario validado"
+                formulario_validado.style.display = "block"
+            }
+        }
+    </script>
+</body>
+</html>

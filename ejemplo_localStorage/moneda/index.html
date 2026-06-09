@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanzar la moneda</title>
+</head>
+<body>
+    <h1>Lanzar la moneda</h1>
+    <img id="imagen" style="max-width: 20%;" src="assets/interrogante.jpg" alt="interrogante" />
+    <select id="opcion" style="display: block;">
+        <option value="cara">Cara</option>
+        <option value="cruz">Cruz</option>
+    </select>
+    <p id="salidaTexto">Lanza la moneda!</p>
+    <input id="botonJugar" type="button" value="Lanzar" onclick="lanzarMoneda()" />
+    <table>
+        <thead>
+            <th colspan="2">Puntuación</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Ganadas</td>
+                <td id="resultadoGanar">error carga</td>
+            </tr>
+            <tr>
+                <td>Perdidas</td>
+                <td id="resultadoPerder">error carga</td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        // 0.- Establecer key del localStorage
+        // 1.- Cargar de localStorage
+        // 2.- Actualizar la tabla con los valores
+        // 3.- Al lanzar la moneda y terminar:
+        // 3.1.- Actualizar tabla
+        // 3.2.- Actualizar localStorage
+        /*
+            JSON del localStorage:
+            {
+                "ganar": int,
+                "perder": int
+            }
+        */
+        const claveLocalStorage = "resultadoJuego"
+        const datosLocalStorage = localStorage.getItem(claveLocalStorage)
+        let resultadoJuegoJson = { "ganar": 0, "perder": 0 }
+        if (datosLocalStorage) {
+            resultadoJuegoJson = JSON.parse(datosLocalStorage)
+        }
+        renderizarTabla()
+        let referenciaIntervalo
+
+        function lanzarMoneda() {
+            // 0.- Leer el enunciado
+            // 1.- Lanzar el Interval (animacion)
+            // 2.- Lanzar el Timeout (parar animacion)
+            // 3.- Mostrar texto de jugando...
+            // 4.- Deshabilitar el botón de lanzar hasta que termina
+            // 5.- Deshabilitar la opción de elegir
+            const maximo = 15000
+            const minimo = 10000
+            const duracionTimoutMilisegundos = Math.floor(Math.random() * (maximo - minimo + 1)) + minimo
+            const tiempoAnimacionMilisegundos = 200
+            animacionMoneda()
+            referenciaIntervalo = setInterval(animacionMoneda, tiempoAnimacionMilisegundos)
+            setTimeout(pararAnimacion, duracionTimoutMilisegundos)
+            document.getElementById("salidaTexto").innerHTML = "Jugando..."
+            document.getElementById("botonJugar").disabled = true
+            document.getElementById("opcion").disabled = true
+        }
+
+        function animacionMoneda() {
+            // 1.- Mostrar cara
+            // 2.- Mostrar cruz en la siguiente iteración
+            // 3.- Mostrar cara en la siguiente iteración
+            // 4.- Por lo tanto, ir intercambiando entre cara o cruz
+            const imagen = document.getElementById("imagen")
+            const imgSeleccionada = imagen.src.includes("cara") ? "assets/cruz.jpg" : "assets/cara.jpg"
+            imagen.src = imgSeleccionada
+        }
+
+        function pararAnimacion() {
+            // 1.- Parar el Interval (animacion)
+            // 2.- Calcular el resultado (aleatorio + opcion)
+            clearInterval(referenciaIntervalo)
+            calcularResultado()
+        }
+
+        function calcularResultado() {
+            // 1.- Un aleatorio de cara o cruz
+            // 2.- Comparar con eleccion del jugador
+            // 3.- Mostrar el resultado
+            // 4.- Habilitar botón para volver a jugar
+            // 5.- Habilitar la opción
+            // 6.- Guardar en localstorage
+            const resultado = Math.random() < 0.5 ? "cara" : "cruz"
+            const opcionJugador = document.getElementById("opcion")
+            opcionJugador.disabled = false
+            document.getElementById("imagen").src = "assets/" + resultado + ".jpg"
+            const salidaTexto = document.getElementById("salidaTexto")
+            const resultadoBoolean = resultado === opcionJugador.value
+            salidaTexto.innerHTML = resultadoBoolean ? "Has ganado !" : "Has perdido... bobo"
+            document.getElementById("botonJugar").disabled = false
+            guardarLocalStorage(resultadoBoolean)      
+        }
+
+        function guardarLocalStorage(resultadoBoolean) {
+            // 1.- Modificamos los valores del JSON
+            // 2.- Convertimos el JSON a String
+            // 3.- Guardarmos la string en la clave del localStorage
+            console.log(resultadoBoolean)
+            resultadoBoolean ? 
+                resultadoJuegoJson.ganar += 1 :
+                resultadoJuegoJson.perder += 1
+            const datosFormatoString = JSON.stringify(resultadoJuegoJson)
+            localStorage.setItem(claveLocalStorage, datosFormatoString)
+            renderizarTabla()
+        }
+
+        function renderizarTabla() {
+            document.getElementById("resultadoGanar").innerHTML = resultadoJuegoJson.ganar
+            document.getElementById("resultadoPerder").innerHTML = resultadoJuegoJson.perder
+        }
+    </script>
+</body>
+</html>

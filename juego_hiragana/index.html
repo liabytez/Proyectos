@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiragana — Aprende el silabario japonés</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo-kana">ひ</span>
+      <div class="header-text">
+        <h1>Hiragana</h1>
+        <p>Silabario japonés · Escritura en rōmaji</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-wrap">
+
+    <!-- CARD DE JUEGO -->
+    <section class="card game-card" id="gameCard">
+      <div class="card-label" id="progressLabel">Imagen 1 de 10 (10 aleatorias)</div>
+
+      <div class="image-stage" id="imageStage">
+        <img id="hiraganaImg" src="" alt="Carácter hiragana" />
+      </div>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="answerInput"
+          class="answer-input"
+          placeholder="Escribe la lectura en rōmaji…"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        />
+        <button class="btn btn-check" id="btnCheck">Comprobar</button>
+        <button class="btn btn-reset" id="btnReset">Resetear</button>
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- RESUMEN -->
+    <section class="card summary-card">
+      <h2 class="section-title">Resumen</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Aciertos</span>
+          <span class="stat-value" id="statCorrect">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Fallos</span>
+          <span class="stat-value" id="statWrong">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Intentos</span>
+          <span class="stat-value" id="statAttempts">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Pendientes</span>
+          <span class="stat-value" id="statPending">10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="card history-card">
+      <h2 class="section-title">Historial de respuestas</h2>
+      <div class="table-wrap">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Carácter</th>
+              <th>Respuesta escrita</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr class="empty-row">
+              <td colspan="4">Todavía no hay respuestas registradas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/datos.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo Timer/Interval</title>
+</head>
+<body>
+    <h1>Ejemplo de Timeout</h1>
+    <input type="number" id="numeroTimeout" placeholder="Escribe en milisegundos" />
+    <p id="salidaTimeout">
+        Clica en el botón
+    </p>
+    <img style="max-width: 10%; display: none;" src="gato_loading.gif" alt="cargando" id="loadingTimeout" />
+    <input type="button" id="botonTimeout" value="Iniciar timeout" onclick="iniciarTimeout()" /> 
+    <script>
+        let valorTimeout = 0;
+
+        function iniciarTimeout() {
+            const valorInputTimout = document.getElementById("numeroTimeout").value
+            const salidaTimeout = document.getElementById("salidaTimeout")
+            const botonTimeout = document.getElementById("botonTimeout")
+            const loadingTimeout = document.getElementById("loadingTimeout")
+            if (valorInputTimout === null || valorInputTimout <= 0) {
+                salidaTimeout.innerHTML = "Escribe un valor en milisegundos"
+                return
+            }
+            valorTimeout = valorInputTimout
+            setTimeout(codigoDelTimeout, valorTimeout)
+            loadingTimeout.style.display = "block"
+            botonTimeout.disabled = true
+            salidaTimeout.innerHTML = "Ejecutando timer"
+        }
+
+        function codigoDelTimeout() {
+            document.getElementById("salidaTimeout").innerHTML = "Pasaron " + valorTimeout + " milisegundos."
+            document.getElementById("botonTimeout").disabled = false
+            document.getElementById("loadingTimeout").style.display = "none"
+        }
+    </script>
+    <h1>Ejemplo de Interval</h1>
+    <input type="number" id="numeroInterval" placeholder="Escribe en milisegundos" />
+    <p id="salidaInterval">
+        Clica en el botón
+    </p>
+    <input type="button" id="botonIntervalOn" value="Iniciar Interval" onclick="iniciarInterval()" /> 
+    <input type="button" id="botonIntervalOff" disabled="true" value="Parar Interval" onclick="pararInterval()" /> 
+    <script>
+        let iteracion = 0
+        let intervalReference
+
+        function iniciarInterval() {
+            const valorInputInterval = document.getElementById("numeroInterval").value
+            const salidaInterval = document.getElementById("salidaInterval")
+            const botonIntervalOn = document.getElementById("botonIntervalOn")
+            const botonIntervalOff = document.getElementById("botonIntervalOff")
+            if (valorInputInterval === null || valorInputInterval <= 0) {
+                salidaInterval.innerHTML = "Escribe un valor en milisegundos"
+                return
+            }
+            valorInterval = valorInputInterval
+            intervalReference = setInterval(ejecutarInterval, valorInterval)
+            botonIntervalOn.disabled = true
+            botonIntervalOff.disabled = false
+            salidaInterval.innerHTML = "Esperando interval..."
+        }
+
+        function pararInterval() {
+            const botonIntervalOn = document.getElementById("botonIntervalOn")
+            const botonIntervalOff = document.getElementById("botonIntervalOff")
+            const salidaInterval = document.getElementById("salidaInterval")
+            botonIntervalOff.disabled = true
+            botonIntervalOn.disabled = false
+            salidaInterval.innerHTML = "Interval parado"
+            iteracion = 0
+            clearInterval(intervalReference)
+        }
+
+        function ejecutarInterval() {
+            const salidaInterval = document.getElementById("salidaInterval")
+            iteracion++
+            salidaInterval.innerHTML = "Iteración " + iteracion
+        }
+    </script>
+</body>
+</html>
